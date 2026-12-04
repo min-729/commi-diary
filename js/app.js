@@ -545,21 +545,24 @@
     if (AI.mode === 'checking') return `<div class="chat-gate"><p>비서를 깨우는 중…</p></div>`;
     if (AI.mode === 'none')
       return `<div class="chat-gate card"><h2>여기서는 비서를 쓸 수 없어요</h2><p>이 화면에서는 Claude 사용이 허락되지 않았어요. claude.ai에 로그인한 상태로 이 다이어리를 열면 비서와 대화할 수 있어요.</p></div>`;
-    if (AI.mode === 'key' && !AI.getKey())
+    if (AI.mode === 'key' && !AI.getKey()) {
+      const P = CD.PROVIDERS[CD.providerOf(S.settings.bot.model)];
       return `<form class="chat-gate card" data-submit="save-key">
         <h2>비서 연결하기</h2>
-        <p>지금은 claude.ai 밖에서 열려 있어서, Anthropic API 키로 Claude를 연결해요. 키는 <b>이 기기 브라우저에만</b> 저장되고 다른 곳으로 올라가지 않아요.</p>
-        <label class="field"><span>API 키</span><input name="key" type="password" autocomplete="off" placeholder="sk-ant-..." required></label>
-        <label class="field"><span>모델</span><select name="model">${CD.MODELS.map((m) => `<option value="${m.id}" ${S.settings.bot.model === m.id ? 'selected' : ''}>${m.label}</option>`).join('')}</select></label>
-        <p class="hint">키는 Claude Console(platform.claude.com)의 API Keys에서 만들 수 있어요. claude.ai 아티팩트로 열면 키 없이 바로 써요.</p>
+        <p>지금은 claude.ai 밖에서 열려 있어서, 내 API 키로 Claude나 Gemini를 연결해요. 키는 <b>이 기기 브라우저에만</b> 저장되고 다른 곳으로 올라가지 않아요.</p>
+        <label class="field"><span>모델</span><select name="model" data-change="gate-model">${CD.modelOptions(S.settings.bot.model)}</select></label>
+        <label class="field"><span id="gate-key-l">${P.keyLabel}</span><input name="key" type="password" autocomplete="off" placeholder="${P.ph}" required></label>
+        <p class="hint">키 만드는 곳: <span id="gate-key-w">${P.where}</span>. claude.ai 아티팩트로 열면 Claude는 키 없이 바로 써요.</p>
         <button class="btn pink block">연결하기</button>
       </form>`;
+    }
     return '';
   };
   VIEWS.chat = () => {
     const bot = S.settings.bot;
     const gate = chatGate();
-    const status = UI.busy ? '입력 중…' : AI.ready() ? '대화 가능' : '연결 안 됨';
+    const mName = AI.mode === 'key' ? ' · ' + ((CD.MODELS.find((m) => m.id === bot.model) || CD.MODELS[0]).label.split(' (')[0]) : '';
+    const status = UI.busy ? '입력 중…' : AI.ready() ? '대화 가능' + mName : '연결 안 됨';
     return `
     <div class="chat">
       <header class="chat-head">
@@ -599,7 +602,7 @@
 
   function renderTabs() {
     $('#tabs').innerHTML = TABS.map(
-      (t) => `<a href="#${t.key}" class="tab ${UI.tab === t.key ? 'on' : ''}" ${UI.tab === t.key ? 'aria-current="page"' : ''}>${ic(t.icon, 24)}<span>${t.label}</span>${t.key === 'chat' && UI.busy ? '<i class="ping"></i>' : ''}</a>`
+      (t) => `<a href="#${t.key}" class="tab ${UI.tab === t.key ? 'on' : ''}" ${UI.tab === t.key ? 'aria-current="page"' : ''}>${ic(t.icon, 21)}<span>${t.label}</span>${t.key === 'chat' && UI.busy ? '<i class="ping"></i>' : ''}</a>`
     ).join('');
   }
   function renderSync() {
@@ -1118,10 +1121,11 @@
             <small>성격, 말투, 반말/존댓말, 꼭 챙겨 줬으면 하는 것 등을 자유롭게 적어요. 비워 두면 다정한 매니저예요.</small>
           </label>
           <div class="field"><span>답장 길이</span><div class="seg wide"><button type="button" data-len="short" aria-selected="${b.length === 'short'}">짧게</button><button type="button" data-len="normal" aria-selected="${b.length === 'normal'}">자세히</button></div></div>
-          ${AI.mode === 'claude' ? `<div class="field"><span>답장 속도</span><div class="seg wide"><button type="button" data-speed="quick" aria-selected="${b.speed === 'quick'}">빠르게</button><button type="button" data-speed="default" aria-selected="${b.speed === 'default'}">꼼꼼하게</button></div><small>내 claude.ai 계정의 Claude로 답해요. 꼼꼼하게는 조금 느려요.</small></div>` : ''}
+          ${AI.mode === 'claude' ? `<div class="field"><span>답장 속도</span><div class="seg wide"><button type="button" data-speed="quick" aria-selected="${b.speed === 'quick'}">빠르게</button><button type="button" data-speed="default" aria-selected="${b.speed === 'default'}">꼼꼼하게</button></div><small>내 claude.ai 계정의 Claude로 답해요. 꼼꼼하게는 조금 느려요. Gemini 4(Carbon·Neon)는 claude.ai 안에서는 연결이 막혀 있어서, 다이어리를 일반 사이트로 열었을 때 Gemini API 키로 고를 수 있어요.</small></div>` : ''}
           ${AI.mode === 'key' ? `
-          <label class="field"><span>Anthropic API 키</span><input name="key" type="password" autocomplete="off" value="${esc(AI.getKey())}" placeholder="sk-ant-..."><small>이 기기 브라우저에만 저장돼요. 계정 저장·백업 파일에는 들어가지 않아요.</small></label>
-          <label class="field"><span>모델</span><select name="model">${CD.MODELS.map((m) => `<option value="${m.id}" ${b.model === m.id ? 'selected' : ''}>${m.label}</option>`).join('')}</select></label>` : ''}
+          <label class="field"><span>모델</span><select name="model">${CD.modelOptions(b.model)}</select></label>
+          <label class="field"><span>Anthropic API 키 <small>(Claude용)</small></span><input name="key" type="password" autocomplete="off" value="${esc(AI.getKey('anthropic'))}" placeholder="sk-ant-..."></label>
+          <label class="field"><span>Gemini API 키 <small>(Gemini용)</small></span><input name="gkey" type="password" autocomplete="off" value="${esc(AI.getKey('google'))}" placeholder="AIza..."><small>두 키 모두 이 기기 브라우저에만 저장돼요. 계정 저장·백업 파일에는 들어가지 않아요. 고른 모델 쪽 키만 있으면 돼요.</small></label>` : ''}
           <div class="field"><span>대화 기록</span><button type="button" class="btn small" id="clear-chat">${ic('trash', 16)} 채팅 비우기</button></div>
         </div>
         <div class="sheet-foot"><button class="btn pink grow">${ic('check', 18)} 저장</button></div>
@@ -1167,7 +1171,8 @@
       S.patchSettings((s) => {
         s.bot = { ...s.bot, name: f.name.value, call: f.call.value, prompt: f.prompt.value, length: b.length, speed: b.speed, model: f.model ? f.model.value : s.bot.model };
       });
-      if (f.key) AI.setKey(f.key.value);
+      if (f.key) AI.setKey(f.key.value, 'anthropic');
+      if (f.gkey) AI.setKey(f.gkey.value, 'google');
       if (avatar !== S.avatar) S.setAvatar(avatar);
       closeSheet();
       toast('비서 설정을 저장했어요.');
@@ -1664,8 +1669,9 @@
     } else if (kind === 'save-key') {
       const k = f.key.value.trim();
       if (!k) return;
-      AI.setKey(k);
-      S.patchSettings((s) => (s.bot.model = f.model.value));
+      const model = f.model.value;
+      AI.setKey(k, CD.providerOf(model));
+      S.patchSettings((s) => (s.bot.model = model));
       toast('비서를 연결했어요. 말 걸어 보세요!');
       render();
     } else if (kind === 'goal') {
@@ -1707,7 +1713,14 @@
         const p = (s.plans[UI.fcYm] = s.plans[UI.fcYm] || {});
         p[id] = U.clampInt(t.value, 0, 999, 0);
       });
-    else if (k === 'opt-amt')
+    else if (k === 'gate-model') {
+      const P = CD.PROVIDERS[CD.providerOf(t.value)];
+      const f = t.form;
+      $('#gate-key-l').textContent = P.keyLabel;
+      $('#gate-key-w').textContent = P.where;
+      f.key.placeholder = P.ph;
+      f.key.value = AI.getKey(CD.providerOf(t.value));
+    } else if (k === 'opt-amt')
       S.patchSettings((s) => {
         s.optDefaults[t.dataset.k].amt = U.parseMoney(t.value) || null;
       });

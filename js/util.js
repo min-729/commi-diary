@@ -179,11 +179,24 @@ window.CD = window.CD || {};
   ];
   CD.IN_CATS = ['커미션', '후원', '굿즈', '외주', '기타 수입'];
   CD.OUT_CATS = ['프로그램·구독', '재료·장비', '수수료', '홍보', '기타 지출'];
+  /* provider: anthropic = Anthropic API 키, google = Gemini API 키(Google AI Studio) */
   CD.MODELS = [
-    { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 (기본, 제일 똑똑해요)' },
-    { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (빠르고 균형 잡힘)' },
-    { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (가장 빠르고 저렴)' },
+    { id: 'claude-opus-5-5', label: 'Claude Opus 5.5 (기본, 제일 똑똑해요)', provider: 'anthropic' },
+    { id: 'claude-sonnet-5-5', label: 'Claude Sonnet 5.5 (빠르고 균형 잡힘)', provider: 'anthropic' },
+    { id: 'claude-haiku-5-5', label: 'Claude Haiku 5.5 (가장 빠르고 저렴)', provider: 'anthropic' },
+    { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon (깊게 생각해요)', provider: 'google' },
+    { id: 'gemini-4-neon', label: 'Gemini 4 Neon (빠르고 똑똑해요)', provider: 'google' },
   ];
+  CD.PROVIDERS = {
+    anthropic: { name: 'Claude', keyLabel: 'Anthropic API 키', ph: 'sk-ant-...', where: 'Claude Console(platform.claude.com) → API Keys' },
+    google: { name: 'Gemini', keyLabel: 'Gemini API 키', ph: 'AIza...', where: 'Google AI Studio(aistudio.google.com) → Get API key' },
+  };
+  CD.providerOf = (id) => (CD.MODELS.find((m) => m.id === id) || CD.MODELS[0]).provider;
+  /** 모델 고르기 <option>들 (Claude / Gemini 묶음) */
+  CD.modelOptions = (sel) =>
+    Object.keys(CD.PROVIDERS)
+      .map((p) => `<optgroup label="${CD.PROVIDERS[p].name}">${CD.MODELS.filter((m) => m.provider === p).map((m) => `<option value="${m.id}" ${m.id === sel ? 'selected' : ''}>${m.label}</option>`).join('')}</optgroup>`)
+      .join('');
 
   /** 배경 없음이면 배경 단계를 건너뛴 작업 단계 목록 */
   CD.workSteps = (c) => CD.STAGES.filter((s) => s.key !== 'wait' && s.key !== 'done' && !(c.noBg && s.key === 'bg'));

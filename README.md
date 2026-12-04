@@ -49,8 +49,16 @@
 - 오늘 할 일 정리, 마감 위험 알려 주기, 일정 짜기, 그냥 수다까지.
 - 비서가 할 일을 추가하거나 진행 단계를 바꾸면 채팅에 민트색 칩으로 보이고, **되돌리기**를 누르면 취소돼요.
 - 이름, 말투 프리셋(다정한 매니저 / 츤데레 비서 / 냉철한 PM / 수다쟁이 친구) 또는 직접 쓴 프롬프트, 프로필 사진을 정할 수 있어요.
-- **claude.ai 아티팩트로 열면** API 키 없이 바로 대화돼요.
-- **일반 사이트로 열면** Anthropic API 키가 필요해요(Claude Console → API Keys). 키는 **그 기기 브라우저에만** 저장되고 백업 파일이나 서버로 올라가지 않아요.
+- **claude.ai 아티팩트로 열면** 내 claude.ai 계정의 Claude로 API 키 없이 바로 대화돼요.
+- **일반 사이트로 열면** 모델을 골라 내 API 키로 연결해요.
+
+| 모델 | 필요한 키 | 키 만드는 곳 |
+| --- | --- | --- |
+| Claude Opus 5.5 (기본) · Sonnet 5.5 · Haiku 5.5 | Anthropic API 키 | Claude Console → API Keys |
+| Gemini 4 Carbon (깊게 생각) · Gemini 4 Neon (빠름) | Gemini API 키 | Google AI Studio → Get API key |
+
+- 키는 **그 기기 브라우저에만** 저장되고 백업 파일이나 서버로 올라가지 않아요. 두 키를 다 넣어 두고 모델만 바꿔 써도 돼요.
+- Gemini는 claude.ai 아티팩트 안에서는 쓸 수 없어요. 아티팩트는 claude.ai 밖의 서버로 연결하는 걸 막아 두기 때문이에요. GitHub Pages 같은 일반 사이트로 올려서 열면 고를 수 있어요.
 
 ## 파일 구조
 
@@ -59,7 +67,7 @@ index.html      화면 뼈대
 css/app.css     파스텔 핑크 다꾸 스타일 (폰: 아래 탭바, 900px 이상: 왼쪽 레일)
 js/util.js      공용 도구, 아이콘, 데이터 정리 함수(norm)
 js/store.js     저장소 (계정 저장 / 기기 저장, 쓰기 대기열, 백업·복구)
-js/ai.js        AI 비서 연결
+js/ai.js        AI 비서 연결 (claude.ai / Anthropic SDK / Google GenAI SDK)
 js/app.js       화면과 동작
 ```
 

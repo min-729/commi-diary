@@ -33,7 +33,7 @@ LAYOUT: 폰은 한 줄 + 아래 탭바, 900px 이상(패드 가로·PC)은 왼�
   --r: 22px;
   --sh: 4px 4px 0 var(--ink);
   --sh-s: 2px 2px 0 var(--ink);
-  --tab-h: 66px;
+  --tab-h: 58px;
   --disp: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
 }
@@ -53,7 +53,7 @@ body {
   margin: 0;
   background: radial-gradient(circle, var(--dot) 1.7px, transparent 2px) 0 0 / 22px 22px, var(--bg);
   color: var(--ink);
-  font: 16px/1.55 var(--body);
+  font: 14px/1.55 var(--body);
   overflow: hidden;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -94,7 +94,7 @@ h3 {
 }
 .muted {
   color: var(--ink2);
-  font-size: 14px;
+  font-size: 12.5px;
 }
 .late {
   color: var(--red);
@@ -133,7 +133,7 @@ h3 {
   text-decoration: none;
   color: var(--ink);
   font-family: var(--disp);
-  font-size: 23px;
+  font-size: 19px;
   margin-right: auto;
   white-space: nowrap;
   min-width: 0;
@@ -145,7 +145,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink2);
   background: var(--soft2);
   border: 1.5px solid var(--soft);
@@ -205,12 +205,12 @@ h3 {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 4px 0;
-  min-height: 52px;
+  padding: 3px 0;
+  min-height: 46px;
   justify-content: center;
   text-decoration: none;
   color: var(--ink2);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
   border-radius: 16px;
   position: relative;
@@ -242,8 +242,8 @@ h3 {
   position: fixed;
   right: max(4vw, 16px);
   bottom: calc(var(--tab-h) + 18px + env(safe-area-inset-bottom, 0px));
-  width: 60px;
-  height: 60px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   border: 2.5px solid var(--ink);
   background: var(--pink);
@@ -300,14 +300,14 @@ h3 {
   border: 2px solid var(--ink);
   border-radius: var(--r);
   box-shadow: var(--sh);
-  padding: 18px;
+  padding: 15px;
 }
 .card + .card,
 .col > .card + .card {
   margin-top: 18px;
 }
 .card h2 {
-  font-size: 21px;
+  font-size: 17px;
 }
 .sec-head {
   display: flex;
@@ -327,7 +327,7 @@ h3 {
   margin-bottom: 12px;
 }
 h3.mini {
-  font-size: 16px;
+  font-size: 14px;
   color: var(--ink2);
   margin: 16px 0 8px;
 }
@@ -336,13 +336,13 @@ h3.mini {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 46px;
-  padding: 0 18px;
+  min-height: 40px;
+  padding: 0 16px;
   border-radius: 999px;
   border: 2px solid var(--ink);
   background: #fff;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
   white-space: nowrap;
   box-shadow: var(--sh-s);
   transition: transform 0.08s, box-shadow 0.08s;
@@ -367,14 +367,14 @@ h3.mini {
   color: var(--red);
 }
 .btn.small {
-  min-height: 40px;
-  padding: 0 14px;
-  font-size: 15px;
-}
-.btn.tiny {
   min-height: 34px;
   padding: 0 12px;
-  font-size: 14px;
+  font-size: 13px;
+}
+.btn.tiny {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
   box-shadow: none;
   border-width: 1.5px;
 }
@@ -387,8 +387,8 @@ h3.mini {
   flex: 1;
 }
 .icon-btn {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 2px solid var(--ink);
   background: #fff;
@@ -413,7 +413,7 @@ h3.mini {
   padding: 4px 2px;
   color: var(--pink-d);
   font-weight: 700;
-  font-size: 14px;
+  font-size: 12.5px;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -437,16 +437,16 @@ h3.mini {
   border: 1.5px solid var(--ink);
   border-radius: 999px;
   padding: 3px 10px;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
   background: #fff;
   white-space: nowrap;
   line-height: 1.4;
 }
 button.chip {
-  min-height: 36px;
+  min-height: 32px;
   padding: 4px 12px;
-  font-size: 14px;
+  font-size: 12.5px;
 }
 .chip.on,
 button.chip:active {
@@ -521,11 +521,11 @@ button.chip:active {
 }
 .empty.small {
   padding: 8px 4px;
-  font-size: 15px;
+  font-size: 13px;
 }
 .hint {
   color: var(--ink2);
-  font-size: 14px;
+  font-size: 12.5px;
   margin: 6px 0 12px;
 }
 .hint.center {
@@ -541,7 +541,7 @@ button.chip:active {
   border-radius: 16px;
   padding: 8px 10px 8px 14px;
   margin-bottom: 16px;
-  font-size: 15px;
+  font-size: 13px;
 }
 .banner span {
   flex: 1;
@@ -550,7 +550,7 @@ button.chip:active {
   border: 1.5px dashed var(--red);
   border-radius: 14px;
   padding: 10px;
-  font-size: 14px;
+  font-size: 12.5px;
   color: var(--red);
 }
 .toggle {
@@ -562,7 +562,7 @@ button.chip:active {
   padding: 6px 2px;
   min-height: 40px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 13px;
 }
 .toggle i {
   width: 42px;
@@ -631,9 +631,9 @@ input:not([type='checkbox']):not([type='file']),
 select,
 textarea {
   width: 100%;
-  font-size: 16px;
-  min-height: 48px;
-  padding: 10px 14px;
+  font-size: 14px;
+  min-height: 42px;
+  padding: 8px 12px;
   border: 2px solid var(--soft);
   border-radius: 14px;
   background: #fff;
@@ -650,6 +650,14 @@ textarea:focus {
   border-color: var(--ink);
   box-shadow: 0 0 0 4px var(--pink-l);
 }
+/* 아이폰은 16px보다 작은 입력칸을 누르면 화면을 확대해 버려서, 터치 기기에서만 입력 글자를 16px로 */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='file']),
+  select,
+  textarea:not([readonly]) {
+    font-size: 16px;
+  }
+}
 input[type='date'] {
   -webkit-appearance: none;
   appearance: none;
@@ -662,7 +670,7 @@ input[type='date'] {
 .field > label > span:first-child {
   display: block;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 13px;
   margin-bottom: 6px;
 }
 .field > span em {
@@ -673,7 +681,7 @@ input[type='date'] {
 .field > small {
   color: var(--ink2);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .field > small {
   display: block;
@@ -683,7 +691,7 @@ input[type='date'] {
 .warn {
   display: block;
   color: var(--red);
-  font-size: 14px;
+  font-size: 12.5px;
   margin-top: 6px;
 }
 .two {
@@ -694,7 +702,7 @@ input[type='date'] {
 .field.two > label > span {
   display: block;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 13px;
   margin-bottom: 6px;
 }
 .money-wrap {
@@ -717,7 +725,7 @@ input[type='date'] {
 }
 .money-wrap.big input {
   font-family: var(--disp);
-  font-size: 28px;
+  font-size: 22px;
   min-height: 60px;
 }
 .chips.pick {
@@ -739,7 +747,7 @@ input[type='date'] {
   font-weight: 700;
 }
 .hero-title {
-  font-size: clamp(28px, 6vw, 44px);
+  font-size: clamp(22px, 5vw, 34px);
 }
 .hero-title em {
   font-style: normal;
@@ -772,12 +780,12 @@ input[type='date'] {
   border-radius: 20px 20px 20px 6px;
   padding: 10px 14px;
   box-shadow: var(--sh-s);
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .bot-tip .bubble b {
   display: block;
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--pink-d);
 }
 .welcome {
@@ -818,14 +826,14 @@ input[type='date'] {
 }
 .tiles span {
   display: block;
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink2);
   font-weight: 700;
 }
 .tiles b {
   font-family: var(--disp);
   font-weight: 400;
-  font-size: clamp(17px, 4.4vw, 22px);
+  font-size: clamp(15px, 3.8vw, 18px);
   white-space: nowrap;
 }
 .tiles .hl {
@@ -851,11 +859,11 @@ input[type='date'] {
 .sc b {
   font-family: var(--disp);
   font-weight: 400;
-  font-size: 24px;
+  font-size: 20px;
   line-height: 1.1;
 }
 .sc span {
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
 }
 
@@ -881,7 +889,7 @@ input[type='date'] {
   gap: 8px;
 }
 .cc-name {
-  font-size: 19px;
+  font-size: 16px;
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -894,7 +902,7 @@ input[type='date'] {
 }
 .cc-meta {
   color: var(--ink2);
-  font-size: 14px;
+  font-size: 12.5px;
   margin: 4px 0 8px;
 }
 .cc-foot {
@@ -915,7 +923,7 @@ input[type='date'] {
 }
 .dday {
   font-family: var(--disp);
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1;
   padding: 5px 8px 4px;
   border: 2px solid var(--ink);
@@ -942,7 +950,7 @@ input[type='date'] {
 .dday.none {
   border-style: dashed;
   color: var(--ink2);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 @keyframes wob {
   50% {
@@ -965,7 +973,7 @@ input[type='date'] {
 .step b {
   display: block;
   text-align: center;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--ink2);
   margin-top: 3px;
@@ -1029,7 +1037,7 @@ input[type='date'] {
 }
 .todo-text small {
   color: var(--ink2);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .todo-text small.late {
   color: var(--red);
@@ -1050,7 +1058,7 @@ input[type='date'] {
   margin-bottom: 16px;
 }
 .month-title {
-  font-size: clamp(26px, 5vw, 36px);
+  font-size: clamp(21px, 4.2vw, 29px);
   min-width: 7.2em;
   text-align: center;
 }
@@ -1086,7 +1094,7 @@ input[type='date'] {
 }
 .wd {
   text-align: center;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--ink2);
   padding: 4px 0;
@@ -1121,7 +1129,7 @@ input[type='date'] {
 }
 .dn {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 12.5px;
   width: 26px;
   height: 26px;
   display: grid;
@@ -1146,7 +1154,7 @@ input[type='date'] {
 .pill {
   display: block;
   font-style: normal;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
   line-height: 1.35;
   background: var(--c);
@@ -1170,7 +1178,7 @@ input[type='date'] {
 }
 .more {
   font-style: normal;
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink2);
 }
 .dots {
@@ -1211,7 +1219,7 @@ input[type='date'] {
   flex-wrap: wrap;
   gap: 6px 14px;
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink2);
   font-weight: 700;
 }
@@ -1234,10 +1242,10 @@ input[type='date'] {
   margin-bottom: 14px;
 }
 .page-head h1 {
-  font-size: clamp(28px, 5.5vw, 40px);
+  font-size: clamp(22px, 4.6vw, 32px);
 }
 .page-head h1 small {
-  font-size: 15px;
+  font-size: 13px;
   color: var(--ink2);
   font-family: var(--body);
   font-weight: 700;
@@ -1294,7 +1302,7 @@ input[type='date'] {
   align-self: flex-start;
 }
 .st-col h2 {
-  font-size: 19px;
+  font-size: 16px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1308,7 +1316,7 @@ input[type='date'] {
 }
 .st-col h2 small {
   font-family: var(--body);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 700;
   background: #fff;
   border: 1.5px solid var(--ink);
@@ -1317,7 +1325,7 @@ input[type='date'] {
 }
 .col-empty {
   color: var(--ink2);
-  font-size: 14px;
+  font-size: 12.5px;
   text-align: center;
   margin: 6px 0;
 }
@@ -1328,11 +1336,11 @@ input[type='date'] {
 .tbl {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: 13px;
 }
 .tbl th {
   text-align: left;
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink2);
   padding: 10px 8px;
   border-bottom: 2px solid var(--ink);
@@ -1389,7 +1397,7 @@ input[type='date'] {
 }
 .big {
   font-family: var(--disp);
-  font-size: clamp(36px, 9vw, 60px);
+  font-size: clamp(30px, 7.5vw, 48px);
   line-height: 1.1;
   margin: 4px 0 14px;
   font-variant-numeric: tabular-nums;
@@ -1414,7 +1422,7 @@ input[type='date'] {
   grid-template-columns: 6.5em minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 12.5px;
 }
 .bar-row .bl {
   font-weight: 700;
@@ -1472,11 +1480,11 @@ input[type='date'] {
 }
 .due-name small {
   color: var(--ink2);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .date-h {
   font-family: var(--body);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--ink2);
   margin: 14px 0 4px;
@@ -1499,7 +1507,7 @@ input[type='date'] {
 }
 .lmemo small {
   color: var(--ink2);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .amt {
   font-variant-numeric: tabular-nums;
@@ -1549,7 +1557,7 @@ input[type='date'] {
   top: -22px;
   left: -14px;
   font-style: normal;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1575,7 +1583,7 @@ input[type='date'] {
 }
 .legend-rows span {
   font-weight: 400;
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink2);
 }
 .legend-rows b {
@@ -1658,7 +1666,7 @@ input[type='date'] {
 }
 .tcalc {
   margin: 0;
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink2);
   display: flex;
   justify-content: space-between;
@@ -1667,7 +1675,7 @@ input[type='date'] {
 }
 .tcalc b {
   color: var(--ink);
-  font-size: 15px;
+  font-size: 13px;
   white-space: nowrap;
 }
 .stepper {
@@ -1775,10 +1783,10 @@ input[type='date'] {
   line-height: 1.3;
 }
 .who b {
-  font-size: 17px;
+  font-size: 15px;
 }
 .who span {
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink2);
 }
 .who span.on::before {
@@ -1815,7 +1823,7 @@ input[type='date'] {
   margin: 14px auto 8px;
 }
 .day-sep span {
-  font-size: 13px;
+  font-size: 11.5px;
   background: rgba(58, 30, 44, 0.08);
   color: var(--ink2);
   border-radius: 999px;
@@ -1845,7 +1853,7 @@ input[type='date'] {
   max-width: min(78%, 560px);
 }
 .mname {
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
 }
 .mrow {
@@ -1854,7 +1862,7 @@ input[type='date'] {
   gap: 6px;
 }
 .mrow time {
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink2);
   white-space: nowrap;
   flex: none;
@@ -1867,7 +1875,7 @@ input[type='date'] {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.55;
-  font-size: 15.5px;
+  font-size: 13.5px;
 }
 .msg.bot.first .bubble {
   border-top-left-radius: 5px;
@@ -1898,7 +1906,7 @@ input[type='date'] {
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 700;
   background: var(--mint);
   border: 1.5px solid var(--ink);
@@ -1943,7 +1951,7 @@ input[type='date'] {
   background: #fff;
 }
 .chat-intro h2 {
-  font-size: 24px;
+  font-size: 20px;
   margin: 14px 0 8px;
 }
 .chat-intro p {
@@ -1975,7 +1983,7 @@ input[type='date'] {
   padding: 8px max(4vw, 14px) 12px;
 }
 .chat-input textarea {
-  min-height: 48px;
+  min-height: 42px;
   max-height: 140px;
   resize: none;
   border-radius: 24px;
@@ -1983,8 +1991,8 @@ input[type='date'] {
   padding: 11px 16px;
 }
 .send {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   border: 2px solid var(--ink);
   background: var(--pink);
@@ -2069,7 +2077,7 @@ input[type='date'] {
   border-bottom: 2px dashed var(--soft);
 }
 .sheet-head h2 {
-  font-size: 23px;
+  font-size: 19px;
   flex: 1;
 }
 .sheet-body {
@@ -2122,7 +2130,7 @@ input[type='date'] {
 .total-line b {
   font-family: var(--disp);
   font-weight: 400;
-  font-size: 26px;
+  font-size: 21px;
   color: var(--pink-d);
 }
 .total-line small {
@@ -2199,7 +2207,7 @@ input[type='date'] {
 }
 .info-box p {
   margin: 0;
-  font-size: 15px;
+  font-size: 13px;
 }
 .info-box small {
   color: var(--ink2);
@@ -2227,14 +2235,14 @@ input[type='date'] {
 }
 .set-item small {
   color: var(--ink2);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .set-item.danger {
   border-color: var(--red);
   color: var(--red);
 }
 .copy-box {
-  font-size: 13px !important;
+  font-size: 11.5px !important;
   font-family: ui-monospace, Menlo, monospace;
 }
 .dlg {
@@ -2250,7 +2258,7 @@ input[type='date'] {
   padding: 22px;
 }
 .dlg h2 {
-  font-size: 22px;
+  font-size: 18px;
 }
 .dlg p {
   color: var(--ink2);
@@ -2263,7 +2271,7 @@ input[type='date'] {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 50;
   display: flex;
@@ -2275,10 +2283,15 @@ input[type='date'] {
   width: max-content;
   border-radius: 18px;
   padding: 11px 18px;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
   box-shadow: 3px 3px 0 var(--pink);
   animation: drop 0.2s ease-out;
+}
+/* 시트가 열려 있으면 저장 버튼을 가리지 않게 위로 */
+body:has(#sheet-root:not([hidden])) .toast {
+  bottom: auto;
+  top: calc(16px + env(safe-area-inset-top, 0px));
 }
 .toast .link {
   color: var(--butter);
@@ -2291,12 +2304,12 @@ input[type='date'] {
   }
 }
 .error-card h1 {
-  font-size: 26px;
+  font-size: 21px;
 }
 .error-card details {
   margin-top: 14px;
   color: var(--ink2);
-  font-size: 13px;
+  font-size: 11.5px;
 }
 .error-card code {
   overflow-wrap: anywhere;
@@ -2305,7 +2318,7 @@ input[type='date'] {
 /* 표 → 폰에서는 카드처럼 쌓기 */
 @media (max-width: 600px) {
   .tbl {
-    font-size: 14px;
+    font-size: 12.5px;
   }
   .stack thead {
     display: none;
@@ -2328,7 +2341,7 @@ input[type='date'] {
     width: 6em;
     margin-inline-start: -6.5em;
     color: var(--ink2);
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 700;
   }
   .stack td:empty {
@@ -2351,7 +2364,7 @@ input[type='date'] {
     padding: 3px 8px;
   }
   .brand {
-    font-size: 20px;
+    font-size: 17px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

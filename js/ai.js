@@ -1,11 +1,16 @@
 /* 커미다이어리 — AI 비서 연결
    1) claude.ai 아티팩트로 열면: 내 claude.ai 계정의 Claude를 그대로 사용 (API 키 필요 없음)
-   2) 일반 사이트/파일로 열면: 내 Anthropic API 키 + 공식 SDK(@anthropic-ai/sdk)로 직접 호출 */
+   2) 일반 사이트/파일로 열면: 내 API 키로 직접 호출
+      - Claude: Anthropic 공식 SDK(@anthropic-ai/sdk)
+      - Gemini: Google 공식 SDK(@google/genai)
+      (claude.ai 아티팩트 안에서는 다른 서버로의 연결이 막혀 있어서 Gemini는 일반 사이트에서만 돼요) */
 {
   const CD = window.CD;
   const { U } = CD;
-  const KEY_LS = 'commi-diary.apikey'; // API 키는 이 기기에만. 클라우드에 절대 올리지 않음
+  // API 키는 이 기기에만. 클라우드·백업에 절대 올리지 않음
+  const KEY_LS = { anthropic: 'commi-diary.apikey', google: 'commi-diary.apikey.google' };
   const SDK_URL = 'https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@1.12.0/+esm';
+  const GENAI_URL = 'https://cdn.jsdelivr.net/npm/@google/genai@3.7.0/dist/web/index.mjs/+esm';
 
   const A = (CD.AI = { mode: 'checking', sample: null });
 
@@ -24,17 +29,20 @@
     return A.mode;
   };
 
-  A.getKey = () => {
+  const prov = (p) => (KEY_LS[p] ? p : CD.providerOf(CD.Store.settings.bot.model));
+  /** provider를 안 주면 지금 고른 모델의 키 */
+  A.getKey = (p) => {
     try {
-      return localStorage.getItem(KEY_LS) || '';
+      return localStorage.getItem(KEY_LS[prov(p)]) || '';
     } catch (e) {
       return '';
     }
   };
-  A.setKey = (k) => {
+  A.setKey = (k, p) => {
     try {
-      if (k) localStorage.setItem(KEY_LS, k.trim());
-      else localStorage.removeItem(KEY_LS);
+      k = String(k || '').trim();
+      if (k) localStorage.setItem(KEY_LS[prov(p)], k);
+      else localStorage.removeItem(KEY_LS[prov(p)]);
     } catch (e) {
       /* 저장 불가한 브라우저 */
     }
@@ -49,6 +57,15 @@
         throw e;
       });
     return sdkPromise;
+  };
+  let genaiPromise = null;
+  const loadGenai = () => {
+    if (!genaiPromise)
+      genaiPromise = import(GENAI_URL).catch((e) => {
+        genaiPromise = null;
+        throw e;
+      });
+    return genaiPromise;
   };
 
   /* ---------- 비서에게 줄 설명서 (작업 현황 포함) ---------- */
@@ -174,6 +191,21 @@
     return { code: 'unknown', text: '답장을 못 받았어요. 잠시 뒤 다시 보내 주세요.' };
   };
 
+  const genaiErr = (G, e, signal) => {
+    if ((signal && signal.aborted) || (e && e.name === 'AbortError')) return { code: 'cancelled', text: '' };
+    const st = e && (e.status || e.code);
+    if (G && G.ApiError && e instanceof G.ApiError) {
+      if (st === 400 && /api[ _-]?key/i.test(e.message || '')) return { code: 'auth', text: 'Gemini API 키가 맞지 않아요. 비서 설정에서 키를 다시 넣어 주세요.' };
+      if (st === 401 || st === 403) return { code: 'auth', text: '이 Gemini API 키로는 쓸 수 없어요. 키와 모델 사용 권한을 확인해 주세요.' };
+      if (st === 404) return { code: 'notfound', text: '이 Gemini 모델을 찾지 못했어요. 비서 설정에서 모델을 바꿔 보세요.' };
+      if (st === 429) return { code: 'rate', text: 'Gemini 사용량 한도에 닿았어요. 조금 뒤 다시 보내 주세요.' };
+      if (st === 400) return { code: 'bad', text: '요청이 거절됐어요: ' + String(e.message || '').slice(0, 120) };
+      return { code: 'api', text: `Gemini 오류(${st || '?'})가 났어요. 잠시 뒤 다시 해 주세요.` };
+    }
+    if (e instanceof TypeError) return { code: 'net', text: '인터넷 연결을 확인해 주세요.' };
+    return { code: 'unknown', text: '답장을 못 받았어요. 잠시 뒤 다시 보내 주세요.' };
+  };
+
   /**
    * 대화 보내기. turns: [{role:'user'|'assistant', content}] (오래된 것부터)
    * onText(보이는 글자 전체) 로 실시간 표시. 끝나면 전체 원문을 돌려줌. 실패하면 {code,text,partial} 를 throw.
@@ -201,9 +233,43 @@
       }
     }
 
+    if (A.mode === 'key' && CD.providerOf(bot.model) === 'google') {
+      const key = A.getKey('google');
+      if (!key) throw { code: 'nokey', text: '비서 설정에서 Gemini API 키를 먼저 넣어 주세요.' };
+      let G;
+      try {
+        G = await loadGenai();
+      } catch (e) {
+        throw { code: 'sdk', text: 'Gemini 연결 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.' };
+      }
+      let acc = '';
+      try {
+        const ai = new G.GoogleGenAI({ apiKey: key });
+        const stream = await ai.models.generateContentStream({
+          model: bot.model,
+          contents: turns.map((t) => ({ role: t.role === 'assistant' ? 'model' : 'user', parts: [{ text: t.content }] })),
+          config: { systemInstruction: rules, ...(signal ? { abortSignal: signal } : {}) },
+        });
+        for await (const chunk of stream) {
+          if (signal && signal.aborted) throw { name: 'AbortError' };
+          const d = chunk && chunk.text;
+          if (d) {
+            acc += d;
+            if (onText) onText(acc);
+          }
+        }
+      } catch (e) {
+        const m = genaiErr(G, e, signal);
+        m.partial = acc;
+        throw m;
+      }
+      if (!acc) throw { code: 'refused', text: '답장이 비어 있어요. 다르게 물어봐 줄래요?', partial: '' };
+      return acc;
+    }
+
     if (A.mode === 'key') {
-      const key = A.getKey();
-      if (!key) throw { code: 'nokey', text: '비서 설정에서 API 키를 먼저 넣어 주세요.' };
+      const key = A.getKey('anthropic');
+      if (!key) throw { code: 'nokey', text: '비서 설정에서 Anthropic API 키를 먼저 넣어 주세요.' };
       let Anthropic;
       try {
         Anthropic = await loadSdk();
