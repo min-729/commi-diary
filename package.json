@@ -1,0 +1,9 @@
+{
+  "name": "commi-diary",
+  "private": true,
+  "type": "module",
+  "description": "커미다이어리 — 커미션 캘린더·가계부·AI 비서 (빌드 없는 정적 사이트 + 버셀 로그인 문지기)",
+  "dependencies": {
+    "@vercel/functions": "3.12.1"
+  }
+}

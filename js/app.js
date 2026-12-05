@@ -1370,6 +1370,14 @@
   }
 
   /* ================= 설정 시트 ================= */
+  /** 버셀 사이트의 로그인 문지기를 거쳐 들어왔는지 (middleware.js가 남기는 표시) */
+  const siteLogin = () => {
+    try {
+      return !window.claude && /(?:^|;\s*)commi_logged_in=1/.test(document.cookie);
+    } catch (e) {
+      return false;
+    }
+  };
   function openSettings() {
     const counts = { c: commissions().length, l: ledgerAll().length, t: S.all('todos').length };
     const where =
@@ -1397,6 +1405,10 @@
           ${S.hasSample() ? `<button class="set-item" data-act="wipe-sample">${ic('spark')}<span><b>예시 데이터 지우기</b><small>내가 넣은 기록은 그대로 둬요.</small></span></button>` : `<button class="set-item" data-act="load-sample">${ic('spark')}<span><b>예시 데이터 넣어 보기</b><small>나중에 예시만 골라서 지울 수 있어요.</small></span></button>`}
           <button class="set-item danger" data-act="wipe-all">${ic('trash')}<span><b>모두 지우기</b><small>되돌릴 수 없어요. 먼저 백업을 받아 두세요.</small></span></button>
         </div>
+        ${siteLogin() ? `<h3 class="mini">계정</h3>
+        <div class="set-list">
+          <button class="set-item" data-act="logout">${ic('logout')}<span><b>로그아웃</b><small>이 기기에서 로그아웃해요. 다이어리 데이터는 이 기기에 그대로 남아 있어요.</small></span></button>
+        </div>` : ''}
         <p class="hint center">커미다이어리 · 폰·패드 겸용 · 귀엽게 오래오래</p>
       </div>`);
     return sh;
@@ -1610,6 +1622,10 @@
       closeSheet();
       await S.wipe(true);
       toast('예시 데이터를 지웠어요.');
+    },
+    logout: async () => {
+      if (!(await confirmDlg({ title: '로그아웃할까요?', body: '다시 들어올 땐 아이디와 비밀번호가 필요해요. 이 기기의 다이어리 데이터는 지워지지 않아요.', ok: '로그아웃' }))) return;
+      location.href = '/logout';
     },
     'wipe-all': async () => {
       if (!(await confirmDlg({ title: '정말 모두 지울까요?', body: '커미션, 가계부, 할 일, 채팅이 전부 지워져요. <b>되돌릴 수 없어요.</b>', ok: '모두 지우기', danger: true, extra: '백업 먼저 받기' }).then((r) => (r === 'extra' ? (ACT.backup(), false) : r)))) return;

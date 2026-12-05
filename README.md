@@ -69,7 +69,29 @@ js/util.js      공용 도구, 아이콘, 데이터 정리 함수(norm)
 js/store.js     저장소 (계정 저장 / 기기 저장, 쓰기 대기열, 백업·복구)
 js/ai.js        AI 비서 연결 (claude.ai / Anthropic SDK / Google GenAI SDK)
 js/app.js       화면과 동작
+middleware.js   버셀 로그인 문지기 (버셀에서만 동작)
+package.json    버셀 문지기에 필요한 @vercel/functions
 ```
+
+## 버셀(Vercel)에 올리기 + 로그인
+
+저장소를 버셀에 연결하면(Framework Preset: `Other`) 그대로 사이트가 돼요. `middleware.js`가 **로그인 문지기** 역할을 해서, 아이디·비밀번호를 아는 사람만 들어올 수 있어요.
+
+1. 버셀 프로젝트 → **Settings → Environment Variables**에 넣기
+
+   | 이름 | 값 |
+   | --- | --- |
+   | `SITE_AUTH_USERNAME` | 아이디 |
+   | `SITE_AUTH_PASSWORD` | 비밀번호 |
+   | `SITE_AUTH_SECRET` | 아무 긴 글자 (로그인 표를 위조하지 못하게 섞는 소금) |
+
+2. **Deployments → Redeploy**로 다시 배포하면 적용돼요.
+
+- 아이디·비밀번호는 코드에 없고 버셀에만 있어요. 저장소가 공개여도 안전해요.
+- 환경 변수를 안 넣으면 아무도 못 들어오게 닫혀 있어요.
+- 한 번 로그인하면 그 기기에서 **180일** 동안 유지돼요. 설정 → 로그아웃으로 나갈 수 있어요.
+- 비밀번호나 `SITE_AUTH_SECRET`을 바꾸면 모든 기기가 로그아웃돼요.
+- 버셀 사이트의 다이어리 데이터는 기기마다 따로 저장돼요(claude.ai 링크와도 따로). 옮길 땐 백업 파일을 써요.
 
 ## 직접 호스팅하기
 
